@@ -1,4 +1,4 @@
-﻿
+// Вариант 12 Средний уровень Структуры
 try
 {
     Console.Write("Введите количество футболистов:");
@@ -9,20 +9,23 @@ try
         Console.WriteLine($"Введите данные об {i + 1} футболисте:");
         Console.Write("Введите фамилию футболиста:");
         people[i].family = Console.ReadLine();
-
         Console.Write("Введите дату рождения сотрудника:");
-        people[i].bornDataIMesto = DateTime.Parse(Console.ReadLine());
-
+        people[i].bornData = DateTime.Parse(Console.ReadLine());
         Console.Write("Введите амплуа футболиста:");
+        people[i].bornMesto = Console.ReadLine();
+        Console.Write("Введите место рождения футболиста:");
         people[i].amplua = Console.ReadLine();
         Console.Write("Введите количество игр футболиста:");
         people[i].kolIgr = int.Parse(Console.ReadLine());
         Console.Write("Введите количесво желтых карточек:");
         people[i].kolYellowCard = int.Parse(Console.ReadLine());
     }
-    foreach (futbol emp in people)
+    foreach (futbol fut in people)
     {
-        if (emp.kolIgr)
+        if (fut.kolIgr / 10 >= fut.kolYellowCard && fut.vozr() > 20)
+        {
+            fut.Print();
+        }
     }
 }
 catch (Exception ex)
@@ -32,10 +35,19 @@ catch (Exception ex)
 struct futbol
 {
     public string family;
-    public DateTime bornDataIMesto;
+    public DateTime bornData;
+    public string bornMesto;
     public string amplua;
     public int kolIgr;
     public int kolYellowCard;
-
-}
+    public int vozr()
+    {
+        return Convert.ToInt32((DateTime.Today - bornData).Days / 365.25);
+    }
+    public void Print()
+    {
+        Console.WriteLine($"{family} {bornData} {bornMesto} {amplua}" +
+            $"{kolIgr} {kolYellowCard} {vozr}");
+    }
+};
 
